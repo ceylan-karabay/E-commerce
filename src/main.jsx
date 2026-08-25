@@ -5,7 +5,6 @@ import App from './App.jsx'
 import { store } from "./redux/store.js";
 import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
-i
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
