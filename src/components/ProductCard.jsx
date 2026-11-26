@@ -1,24 +1,46 @@
-function ProductCard({ image, title, category, oldPrice, price }) {
-  return (
-    <div className="flex h-[522px] w-[295px] shrink-0 flex-col md:h-[400px] md:w-[183px]">
 
+import { Link } from "react-router-dom";
+
+function ProductCard({
+  image,
+  title,
+  category,
+  oldPrice,
+  price,
+  desktopFullWidth = false,
+  id = 1,
+}) {
+  return (
+    <Link
+      to={`/product/${id}`}
+      className={`flex h-[522px] w-[295px] shrink-0 flex-col md:h-[400px] ${
+        desktopFullWidth ? "md:w-full" : "md:w-[183px]"
+      }`}
+    >
       {/* MEDIA */}
-      <div className="h-[360px] w-[295px] shrink-0 overflow-hidden md:h-[238px] md:w-[183px]">
+      <div
+        className={`h-[360px] w-[295px] shrink-0 overflow-hidden md:h-[238px] ${
+          desktopFullWidth ? "md:w-full" : "md:w-[183px]"
+        }`}
+      >
         <img
           src={image}
           alt={title}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       </div>
 
       {/* CONTENT */}
-      <div className="flex h-[162px] w-[295px] flex-col items-center gap-[10px] px-[25px] pb-[35px] pt-[25px] md:w-[183px]">
-
-        <h5 className="font-['Montserrat'] text-center text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#252B42]">
+      <div
+        className={`flex h-[162px] w-[295px] flex-col items-center gap-[10px] px-[25px] pb-[35px] pt-[25px] ${
+          desktopFullWidth ? "md:w-full" : "md:w-[183px]"
+        }`}
+      >
+        <h5 className="text-center font-['Montserrat'] text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#252B42]">
           {title}
         </h5>
 
-        <span className="font-['Montserrat'] text-center font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
+        <span className="text-center font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
           {category}
         </span>
 
@@ -32,9 +54,15 @@ function ProductCard({ image, title, category, oldPrice, price }) {
           </h5>
         </div>
 
+        {/* PRODUCT COLORS */}
+        <div className="flex h-[16px] w-[82.23px] items-center gap-[6.08px]">
+          <span className="h-[16px] w-[16px] rounded-full bg-[#23A6F0]" />
+          <span className="h-[16px] w-[16px] rounded-full bg-[#23856D]" />
+          <span className="h-[16px] w-[16px] rounded-full bg-[#E77C40]" />
+          <span className="h-[16px] w-[16px] rounded-full bg-[#252B42]" />
+        </div>
       </div>
-
-    </div>
+    </Link>
   );
 }
 

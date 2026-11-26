@@ -14,6 +14,8 @@ import assets2 from "../assets/email.svg";
 import assets3 from "../assets/facebook.svg";
 import assets4 from "../assets/instagram.svg";
 import assets5 from "../assets/twitter.svg";
+
+
 import assets6 from "../assets/youtube.svg";
 
 function Header() {
@@ -106,7 +108,7 @@ function Header() {
         {/* LOGO */}
         <Link
           to="/"
-          className="text-[24px] font-bold leading-[32px] text-[#252B42] md:h-[58px] md:w-[187px]"
+          className="flex items-center text-[24px] font-bold leading-[32px] text-[#252B42] md:h-[58px] md:w-[187px]"
         >
           Bandage
         </Link>
