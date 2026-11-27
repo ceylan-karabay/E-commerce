@@ -1,13 +1,15 @@
-import { configureStore } from "@reduxjs/toolkit";
+import {
+  legacy_createStore as createStore,
+  applyMiddleware,
+} from "redux";
 
-const initialState = {};
+import { thunk } from "redux-thunk";
+import { createLogger } from "redux-logger";
+import rootReducer from "./reducers/rootReducer";
 
-const appReducer = (state = initialState, action) => {
-  return state;
-};
+const logger = createLogger();
 
-export const store = configureStore({
-  reducer: {
-    app: appReducer,
-  },
-});
+export const store = createStore(
+  rootReducer,
+  applyMiddleware(thunk, logger)
+);

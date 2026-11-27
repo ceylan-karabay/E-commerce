@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
+import md5 from "md5";
 import { Link } from "react-router-dom";
 import {
   Menu,
@@ -19,6 +21,16 @@ import assets5 from "../assets/twitter.svg";
 import assets6 from "../assets/youtube.svg";
 
 function Header() {
+
+  const user = useSelector((state) => state.client.user);
+
+const gravatarUrl = user?.email
+  ? `https://www.gravatar.com/avatar/${md5(
+      user.email.trim().toLowerCase()
+    )}?d=identicon&s=80`
+  : "";
+
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState(null);
@@ -456,6 +468,13 @@ function Header() {
             >
               Contact
             </Link>
+              {/* TEAM */}
+            <Link 
+            to="/team"
+            className="font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-center text-[#737373]"
+            >
+              Team
+            </Link>
 
             {/* PAGES */}
             <Link
@@ -470,13 +489,38 @@ function Header() {
           {/* DESKTOP ACTIONS */}
           <div className="hidden items-center gap-[20px] md:flex">
 
+            {user?.email ? (
+            <div className="flex items-center gap-2">
+              <img
+                src={gravatarUrl}
+                alt="User avatar"
+                className="h-8 w-8 rounded-full"
+              />
+
+              <span className="font-['Montserrat'] text-[14px] font-bold text-[#23A6F0]">
+                {user.name}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem("token");
+                  localStorage.removeItem("user");
+                  window.location.href = "/";
+                }}
+                className="text-[12px] font-bold text-[#737373]"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
             <Link
               to="/login"
               className="font-['Montserrat'] text-[14px] font-bold text-[#23A6F0]"
             >
               Login / Register
             </Link>
-
+          )}
             <button
               type="button"
               aria-label="Search"
@@ -537,40 +581,71 @@ function Header() {
         </div>
       </div>
 
-      {/* MOBILE MENU */}
-      {isMenuOpen && (
-        <nav className="flex flex-col items-center gap-[30px] pb-[60px] pt-[20px] md:hidden">
+      
+{/* MOBILE MENU */}
+{isMenuOpen && (
+  <nav className="flex flex-col items-center gap-[30px] pb-[60px] pt-[20px] md:hidden">
 
-          <Link
-            to="/"
-            className="text-[30px] leading-[45px] text-[#737373]"
-          >
-            Home
-          </Link>
+    {user?.email ? (
+      <div className="flex items-center gap-3">
+        <img
+          src={gravatarUrl}
+          alt="User avatar"
+          className="h-10 w-10 rounded-full"
+        />
 
-          <Link
-            to="/products"
-            className="text-[30px] leading-[45px] text-[#737373]"
-          >
-            Product
-          </Link>
+        <span className="font-bold text-[#23A6F0]">
+          {user.name}
+        </span>
 
-          <Link
-            to="/pricing"
-            className="text-[30px] leading-[45px] text-[#737373]"
-          >
-            Pricing
-          </Link>
+        <button
+          type="button"
+          onClick={() => {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "/";
+          }}
+          className="text-sm font-bold text-[#737373]"
+        >
+          Logout
+        </button>
+      </div>
+    ) : (
+      <Link
+        to="/login"
+        className="text-[20px] font-bold text-[#23A6F0]"
+      >
+        Login / Register
+      </Link>
+    )}
 
-          <Link
-            to="/contact"
-            className="text-[30px] leading-[45px] text-[#737373]"
-          >
-            Contact
-          </Link>
+    <Link to="/" className="text-[30px] leading-[45px] text-[#737373]">
+      Home
+    </Link>
 
-        </nav>
-      )}
+    <Link to="/products" className="text-[30px] leading-[45px] text-[#737373]">
+      Product
+    </Link>
+
+    <Link to="/pricing" className="text-[30px] leading-[45px] text-[#737373]">
+      Pricing
+    </Link>
+
+    <Link to="/contact" className="text-[30px] leading-[45px] text-[#737373]">
+      Contact
+    </Link>
+
+    <Link to="/team" className="text-[30px] leading-[45px] text-[#737373]">
+      Team
+    </Link>
+
+    <Link to="/about" className="text-[30px] leading-[45px] text-[#737373]">
+      About
+    </Link>
+
+  </nav>
+)}
+
 
     </header>
   );
