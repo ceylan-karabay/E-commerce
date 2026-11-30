@@ -7,15 +7,15 @@ function ProductCard({
   category,
   oldPrice,
   price,
-  desktopFullWidth = false,
-  id = 1,
+    desktopFullWidth = false,
+  to = "/shop",
 }) {
   return (
     <Link
-      to={`/product/${id}`}
-      className={`flex h-[522px] w-[295px] shrink-0 flex-col md:h-[400px] ${
-        desktopFullWidth ? "md:w-full" : "md:w-[183px]"
-      }`}
+      to={to}
+      className={`flex h-[522px] w-[295px] shrink-0 flex-col cursor-pointer transition-transform duration-200 hover:-translate-y-1 md:h-[400px] ${
+      desktopFullWidth ? "md:w-full" : "md:w-[183px]"
+    }`}
     >
       {/* MEDIA */}
       <div

@@ -7,6 +7,8 @@ import reddit from "../assets/reddit.svg";
 import ShopCard from "../components/ShopCard";
 import ProductCard from "../components/ProductCard";
 import Footer from "../layout/Footer";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 import assets from "../assets/hero.png";
 import assets2 from "../assets/hero2.jpg";
@@ -22,6 +24,13 @@ import assets10 from "../assets/product-cover-8.png";
 import Slider from "../components/Slider/Slider";
 
 function HomePage() {
+
+  const categories = useSelector((state) => state.category.categories);
+
+  const topCategories = [...categories]
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 5);
+
   return (
     <>
     <main className="w-full">
@@ -89,6 +98,55 @@ function HomePage() {
 
 </section>
 <ShopCard />
+{/* TOP 5 CATEGORIES */}
+
+<section className="mx-auto flex w-full flex-col items-center gap-[30px] px-[20px] py-[60px] md:w-[1185px]">
+
+  <div className="flex flex-col items-center gap-[10px]">
+    <h2 className="font-['Montserrat'] text-[24px] font-bold text-[#252B42]">
+      Top Categories
+    </h2>
+
+    <p className="font-['Montserrat'] text-[14px] text-[#737373]">
+      Discover our most popular categories
+    </p>
+  </div>
+
+  <div className="grid w-full grid-cols-2 gap-[20px] md:grid-cols-5">
+
+    {topCategories.map((category) => {
+      const gender = category.gender === "k" ? "kadin" : "erkek";
+
+      const categoryName = category.code
+        .split(":")[1]
+        .replaceAll("ı", "i");
+
+      return (
+        <Link
+          key={category.id}
+          to={`/shop/${gender}/${categoryName}/${category.id}`}
+          className="flex flex-col items-center gap-[12px]"
+        >
+          <img
+            src={category.img}
+            alt={category.title}
+            className="h-[180px] w-full rounded-[5px] object-cover md:h-[220px]"
+          />
+
+          <h3 className="font-['Montserrat'] text-[16px] font-bold text-[#252B42]">
+            {category.title}
+          </h3>
+
+          <span className="font-['Montserrat'] text-[13px] text-[#737373]">
+            Rating: {category.rating}
+          </span>
+        </Link>
+      );
+    })}
+
+  </div>
+
+</section>
 {/* PRODUCT SECTION - MOBILE */}
 
 <section className="mx-auto flex w-[343px] flex-col items-center gap-[24px] bg-white pb-[80px] pt-[80px] md:hidden">

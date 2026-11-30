@@ -22,6 +22,17 @@ import assets6 from "../assets/youtube.svg";
 
 function Header() {
 
+  const categories = useSelector((state) => state.category.categories);
+
+const womenCategories = categories.filter(
+  (category) => category.gender === "k"
+);
+
+const menCategories = categories.filter(
+  (category) => category.gender === "e"
+);
+
+
   const user = useSelector((state) => state.client.user);
 
 const gravatarUrl = user?.email
@@ -230,37 +241,24 @@ const gravatarUrl = user?.email
   </button>
 
   {openCategory === "women" && (
-    <div className="flex w-[100px] flex-col gap-[10px]">
+  <div className="flex w-[100px] flex-col gap-[10px]">
+    {womenCategories.map((category) => {
+      const categoryName = category.code
+        .split(":")[1]
+        .replaceAll("ı", "i");
 
-      <Link to="/women/clothing" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Clothing
-      </Link>
-
-      <Link to="/women/dresses" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Dresses
-      </Link>
-
-      <Link to="/women/tops" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Tops
-      </Link>
-
-      <Link to="/women/jeans" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Jeans
-      </Link>
-
-      <Link to="/women/jackets" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Jackets
-      </Link>
-
-      <Link to="/women/shoes" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Shoes
-      </Link>
-
-      <Link to="/women/accessories" className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-        Accessories
-      </Link>
-
-    </div>
+      return (
+        <Link
+          key={category.id}
+          to={`/shop/kadin/${categoryName}/${category.id}`}
+          onClick={() => setIsShopOpen(false)}
+          className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]"
+        >
+          {category.title}
+        </Link>
+      );
+    })}
+  </div>
   )}
 
 </div>
@@ -286,39 +284,26 @@ const gravatarUrl = user?.email
     />
   </button>
 
-  {openCategory === "men" && (
-    <div className="flex w-[100px] flex-col gap-[10px]">
+ {openCategory === "men" && (
+  <div className="flex w-[100px] flex-col gap-[10px]">
+    {menCategories.map((category) => {
+      const categoryName = category.code
+        .split(":")[1]
+        .replaceAll("ı", "i");
 
-      <Link to="/men/clothing" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Clothing
-      </Link>
-
-      <Link to="/men/t-shirts" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        T-Shirts
-      </Link>
-
-      <Link to="/men/shirts" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Shirts
-      </Link>
-
-      <Link to="/men/jeans" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Jeans
-      </Link>
-
-      <Link to="/men/jackets" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Jackets
-      </Link>
-
-      <Link to="/men/shoes" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Shoes
-      </Link>
-
-      <Link to="/men/accessories" className="h-[24px] w-[100px] font-['Montserrat'] text-[14px] font-bold leading-[24px] text-[#737373]">
-        Accessories
-      </Link>
-
-    </div>
-  )}
+      return (
+        <Link
+          key={category.id}
+          to={`/shop/erkek/${categoryName}/${category.id}`}
+          onClick={() => setIsShopOpen(false)}
+          className="h-[24px] w-[100px] shrink-0 font-['Montserrat'] text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]"
+        >
+          {category.title}
+        </Link>
+      );
+    })}
+  </div>
+)}
 
 </div>
 

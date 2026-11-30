@@ -1,11 +1,15 @@
+
 const initialState = {
   categories: [],
   productList: [],
+  productDetail: null,
   total: 0,
   limit: 25,
   offset: 0,
   filter: "",
   fetchState: "NOT_FETCHED",
+  productDetailFetchState: "NOT_FETCHED",
+  sort: "",
 };
 
 export const productReducer = (state = initialState, action) => {
@@ -15,6 +19,15 @@ export const productReducer = (state = initialState, action) => {
 
     case "SET_PRODUCT_LIST":
       return { ...state, productList: action.payload };
+
+    case "SET_PRODUCT_DETAIL":
+      return { ...state, productDetail: action.payload };
+
+    case "SET_PRODUCT_DETAIL_FETCH_STATE":
+      return {
+        ...state,
+        productDetailFetchState: action.payload,
+      };
 
     case "SET_TOTAL":
       return { ...state, total: action.payload };
@@ -30,6 +43,9 @@ export const productReducer = (state = initialState, action) => {
 
     case "SET_FILTER":
       return { ...state, filter: action.payload };
+
+    case "SET_SORT":
+      return { ...state, sort: action.payload };
 
     default:
       return state;

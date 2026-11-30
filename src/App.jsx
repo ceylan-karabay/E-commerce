@@ -1,5 +1,9 @@
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { Switch, Route } from "react-router-dom";
 
-import { BrowserRouter, Switch, Route } from "react-router-dom";
+import { fetchCategories } from "./redux/actions/categoryThunks";
+
 import ProductDetailPage from "./pages/ProductDetailPage";
 import Header from "./layout/Header";
 import HomePage from "./pages/HomePage";
@@ -12,25 +16,36 @@ import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
 
 function App() {
-  return (
-    <BrowserRouter>
-      <div className="min-h-screen">
-        <Header />
+  const dispatch = useDispatch();
 
-        <PageContent>
-          <Switch>
-            <Route exact path="/" component={HomePage} />
-            <Route exact path="/shop" component={ShopPage} />
-            <Route exact path="/product/:id" component={ProductDetailPage} />
-            <Route exact path="/contact" component={ContactPage} />
-            <Route exact path="/team"><TeamPage /></Route>
-            <Route exact path="/about" component={AboutUsPage} />
-            <Route exact path="/signup" component={SignUpPage} />
-            <Route exact path="/login" component={LoginPage} />
-          </Switch>
-        </PageContent>
-      </div>
-    </BrowserRouter>
+  useEffect(() => {
+    dispatch(fetchCategories());
+  }, [dispatch]);
+
+  return (
+    <div className="min-h-screen">
+      <Header />
+
+      <PageContent>
+        <Switch>
+          <Route exact path="/" component={HomePage} />
+          <Route exact path="/shop" component={ShopPage} />
+          <Route exact path="/shop/:gender/:categoryName/:categoryId" component={ShopPage} />
+          <Route
+          exact
+          path="/shop/:gender/:categoryName/:categoryId/:productNameSlug/:productId"
+          component={ProductDetailPage}
+        />
+
+<Route exact path="/product/:id" component={ProductDetailPage} />
+          <Route exact path="/contact" component={ContactPage} />
+          <Route exact path="/team" component={TeamPage} />
+          <Route exact path="/about" component={AboutUsPage} />
+          <Route exact path="/signup" component={SignUpPage} />
+          <Route exact path="/login" component={LoginPage} />
+        </Switch>
+      </PageContent>
+    </div>
   );
 }
 

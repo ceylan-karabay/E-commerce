@@ -32,3 +32,18 @@ export const setFilter = (filter) => ({
   type: "SET_FILTER",
   payload: filter,
 });
+
+export const setSort = (sort) => ({
+  type: "SET_SORT",
+  payload: sort,
+});
+
+export const setProductDetail = (productDetail) => ({
+  type: "SET_PRODUCT_DETAIL",
+  payload: productDetail,
+});
+
+export const setProductDetailFetchState = (fetchState) => ({
+  type: "SET_PRODUCT_DETAIL_FETCH_STATE",
+  payload: fetchState,
+});
