@@ -39,6 +39,44 @@ export const shoppingCartReducer = (state = initialState, action) => {
       };
     }
 
+    case "INCREASE_CART_ITEM":
+      return {
+        ...state,
+        cart: state.cart.map((item) =>
+          item.product.id === action.payload
+            ? { ...item, count: item.count + 1 }
+            : item
+        ),
+      };
+
+    case "DECREASE_CART_ITEM":
+      return {
+        ...state,
+        cart: state.cart.map((item) =>
+          item.product.id === action.payload
+            ? { ...item, count: Math.max(1, item.count - 1) }
+            : item
+        ),
+      };
+
+    case "REMOVE_FROM_CART":
+      return {
+        ...state,
+        cart: state.cart.filter(
+          (item) => item.product.id !== action.payload
+        ),
+      };
+
+    case "TOGGLE_CART_ITEM":
+      return {
+        ...state,
+        cart: state.cart.map((item) =>
+          item.product.id === action.payload
+            ? { ...item, checked: !item.checked }
+            : item
+        ),
+      };
+
     case "SET_PAYMENT":
       return { ...state, payment: action.payload };
 

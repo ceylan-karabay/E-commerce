@@ -14,6 +14,7 @@ import PageContent from "./layout/PageContent";
 import AboutUsPage from "./pages/AboutUsPage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
+import ShoppingCartPage from "./pages/ShoppingCartPage";
 
 function App() {
   const dispatch = useDispatch();
@@ -43,6 +44,7 @@ function App() {
           <Route exact path="/about" component={AboutUsPage} />
           <Route exact path="/signup" component={SignUpPage} />
           <Route exact path="/login" component={LoginPage} />
+          <Route exact path="/cart" component={ShoppingCartPage} />
         </Switch>
       </PageContent>
     </div>
