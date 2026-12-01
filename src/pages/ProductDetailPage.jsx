@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useHistory } from "react-router-dom";
+import { addToCart } from "../redux/actions/shoppingCartActions";
+
 
 import ProductCard from "../components/ProductCard";
 import Footer from "../layout/Footer";
@@ -34,12 +36,17 @@ function ProductDetailPage() {
 
   const { productId, id } = useParams();
   const dispatch = useDispatch();
+
   const history = useHistory();
 
   const { productDetail, productDetailFetchState } = useSelector(
     (state) => state.product
   );
 
+ const handleAddToCart = () => {
+  console.log("Sepete eklenecek ürün:", productDetail);
+  dispatch(addToCart(productDetail));
+};
   const currentProductId = productId || id;
 
   useEffect(() => {
@@ -284,17 +291,15 @@ function ProductDetailPage() {
                   <Heart size={20} strokeWidth={1} color="#252B42" />
                 </button>
 
-                <button
-                  type="button"
-                  aria-label="Add to cart"
-                  className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-[#E8E8E8] bg-white"
-                >
-                  <ShoppingCart
-                    size={19}
-                    strokeWidth={1.5}
-                    color="#252B42"
-                  />
-                </button>
+              <button
+          type="button"
+          aria-label="Add to cart"
+          onClick={handleAddToCart}
+          disabled={!isInStock}
+          className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-[#E8E8E8] bg-white disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <ShoppingCart size={19} strokeWidth={1.5} color="#252B42" />
+        </button>
 
                 <button
                   type="button"
