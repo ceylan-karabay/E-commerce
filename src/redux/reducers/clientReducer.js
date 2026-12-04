@@ -1,5 +1,7 @@
 
-const savedUser = localStorage.getItem("user");
+const savedUser =
+  localStorage.getItem("user") ||
+  sessionStorage.getItem("user");
 
 const initialState = {
   user: savedUser ? JSON.parse(savedUser) : {},
@@ -23,6 +25,18 @@ export const clientReducer = (state = initialState, action) => {
 
     case "SET_LANGUAGE":
       return { ...state, language: action.payload };
+
+    case "SET_ADDRESS_LIST":
+      return {
+        ...state,
+        addressList: action.payload,
+      };
+      
+      case "SET_CREDIT_CARDS":
+  return {
+    ...state,
+    creditCards: action.payload,
+  };
 
     default:
       return state;

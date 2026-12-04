@@ -1,7 +1,11 @@
 
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import { Minus, Plus, Trash2, ShoppingBag, Store } from "lucide-react";
+import { toast } from "react-toastify";
+
+
+
 
 import {
   increaseCartItem,
@@ -11,7 +15,8 @@ import {
 } from "../redux/actions/shoppingCartActions";
 
 function ShoppingCartPage() {
-  const dispatch = useDispatch();
+ const dispatch = useDispatch();
+  const history = useHistory();
 
   const cart = useSelector((state) => state.shoppingCart.cart);
 
@@ -362,11 +367,21 @@ function ShoppingCartPage() {
             </div>
 
             <button
-              type="button"
-              className="w-full bg-[#23A6F0] px-[20px] py-[15px] text-[14px] font-bold text-white transition-colors hover:bg-[#1B8BCB]"
-            >
-              Create Order
-            </button>
+        type="button"
+        onClick={() => {
+          const selectedItems = cart.filter((item) => item.checked);
+
+          if (selectedItems.length === 0) {
+            toast.error("Lütfen sipariş vermek için ürün seçin.");
+            return;
+          }
+
+          history.push("/create-order");
+        }}
+        className="w-full bg-[#23A6F0] px-[20px] py-[15px] text-[14px] font-bold text-white transition-colors hover:bg-[#1B8BCB]"
+      >
+        Create Order
+      </button>
           </aside>
         </div>
       </div>

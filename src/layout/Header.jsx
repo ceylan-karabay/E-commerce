@@ -462,25 +462,43 @@ const cart =
           {/* DESKTOP ACTIONS */}
           <div className="hidden items-center gap-[20px] md:flex">
             {user?.email ? (
-              <div className="flex items-center gap-2">
-                <img
-                  src={gravatarUrl}
-                  alt="User avatar"
-                  className="h-8 w-8 rounded-full"
-                />
+              <div className="relative flex items-center gap-2">
+          <img
+            src={gravatarUrl}
+            alt="User avatar"
+            className="h-8 w-8 rounded-full"
+          />
 
-                <span className="font-['Montserrat'] text-[14px] font-bold text-[#23A6F0]">
-                  {user.name}
-                </span>
+          <span className="font-['Montserrat'] text-[14px] font-bold text-[#23A6F0]">
+            {user.name}
+          </span>
 
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="text-[12px] font-bold text-[#737373]"
-                >
-                  Logout
-                </button>
-              </div>
+          <div className="group relative">
+            <button
+              type="button"
+              className="flex items-center text-[#737373]"
+            >
+              <ChevronDown size={16} />
+            </button>
+
+            <div className="absolute right-0 top-full z-50 hidden w-[160px] flex-col rounded-md border border-[#E8E8E8] bg-white py-2 shadow-lg group-hover:flex">
+              <Link
+                to="/previous-orders"
+                className="px-4 py-3 text-sm font-semibold text-[#252B42] hover:bg-[#F5F5F5]"
+              >
+                Siparişlerim
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="px-4 py-3 text-left text-sm font-semibold text-[#737373] hover:bg-[#F5F5F5]"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
             ) : (
               <Link
                 to="/login"
@@ -551,6 +569,14 @@ const cart =
               <span className="font-bold text-[#23A6F0]">
                 {user.name}
               </span>
+
+              <Link
+              to="/previous-orders"
+              onClick={() => setIsMenuOpen(false)}
+              className="text-sm font-bold text-[#23A6F0]"
+            >
+              Siparişlerim
+            </Link>
 
               <button
                 type="button"
